@@ -17,10 +17,13 @@ As a Software Engineer, my primary focus is on backend microservices that power 
 
 - ***My Contributions*** :
     - Designed and implemented Retrieval-Augmented Generation (RAG) for the Document Storage service, enabling intelligent retrieval across thousands of documents used by large enterprise customers.
-    - Enhanced document search capabilities, improving relevance, performance, and overall user experience.
-    - Strengthened application security by improving the JWT token generation and validation algorithm and secret keys.
-    - Enabled accurate identification of user origins across multiple identity providers such as SAML, SCIM, LDAP, and OAuth.
-    - Worked extensively on core authentication and identity flows, resolving complex issues across SCIM, OAuth, and SAML integrations in enterprise environments.
+    - Designed and built the end-to-end document processing pipeline, supporting multiple file formats and parallelizing key 
+stages to boost throughput by 3x.
+    - Redesigned a multi-stage document extraction pipeline - eliminating two LLM inference passes, replacing them with 
+structured text extraction and Vision AI enrichment, and introducing parallel page processing - reducing end-to-end 
+processing time
+    - Designed and built the scoring engine from scratch that converts raw AI evaluations into clear quality scores, introducing 
+a 0–5 rating scale in place of simple pass/fail - giving process owners precise, actionable improvement targets 
 
 - ***Highlights*** :
     - Represented the team on a one-week on-site business trip to Germany, collaborating closely with cross-functional stakeholders.

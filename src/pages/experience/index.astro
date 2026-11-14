@@ -1,56 +1,50 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../../components/layout/Layout.astro';
+import PageHero from '../../components/layout/PageHero.astro';
 import ExperienceCard from '../../components/cards/ExperienceCard.astro';
 import { sortExperiences } from '../../utils/sortByDate';
 
-// Fetch all experiences
 const allExperiences = await getCollection('experiences');
-const sortedExperiences = sortExperiences(
-  allExperiences.map((e) => ({ ...e, ...e.data }))
-);
+const sortedExperiences = sortExperiences(allExperiences.map((e) => ({ ...e, ...e.data })));
 ---
 
-<Layout
-  title="Experience"
-  description="My professional journey in software engineering, showcasing roles, responsibilities, and achievements."
->
-  <div class="container section">
-    <div class="max-w-6xl mx-auto">
-      <!-- Header -->
-      <header class="mb-12 animate-fade-in">
-        <h1 class="font-mono text-3xl font-bold mb-2">Work Experience</h1>
-        <p class="font-sans text-md text-secondary">
-          My professional journey in software engineering and technology
-        </p>
-      </header>
+<Layout title="Experience" description="My professional journey in software engineering, showcasing roles, responsibilities, and achievements.">
+  <PageHero eyebrow="The archive · a dial instead of buttons" title="Travel down through the years" floor="B1">
+    <p>My professional journey in software engineering, newest at the top. The deeper you go, the dustier it gets.</p>
+  </PageHero>
 
-      <!-- Experience Timeline -->
+  <div class="content">
+    <section class="section">
       {
         sortedExperiences.length > 0 ? (
-          <div class="space-y-4">
-            {sortedExperiences.map((exp, index) => (
-              <div class={`animate-fade-in delay-${(index % 6) + 1}`}>
-                <ExperienceCard
-                  title={exp.data.title}
-                  company={exp.data.company}
-                  role={exp.data.role}
-                  startDate={exp.data.startDate}
-                  endDate={exp.data.endDate}
-                  current={exp.data.current}
-                  description={exp.data.description}
-                  slug={exp.slug}
-                  logo={exp.data.logo}
-                />
-              </div>
+          <ol class="timeline">
+            {sortedExperiences.map((exp) => (
+              <ExperienceCard
+                title={exp.data.title}
+                company={exp.data.company}
+                role={exp.data.role}
+                startDate={exp.data.startDate}
+                endDate={exp.data.endDate}
+                current={exp.data.current}
+                description={exp.data.description}
+                slug={exp.slug}
+                logo={exp.data.logo}
+                skills={exp.data.skills}
+              />
             ))}
-          </div>
+          </ol>
         ) : (
-          <p class="font-sans text-base text-secondary text-center py-12">
-            No experience entries yet. Check back soon!
-          </p>
+          <p class="muted">No experience entries yet. Check back soon.</p>
         )
       }
+    </section>
+    <div class="big-final reveal">
+      “Everyone starts somewhere.”
+      <div class="btns">
+        <a class="btn" href="/resume">One-page résumé</a>
+        <a class="btn ghost" href="/">Turn the dial in the game ▶</a>
+      </div>
     </div>
   </div>
 </Layout>

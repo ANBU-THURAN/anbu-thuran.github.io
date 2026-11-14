@@ -1,5 +1,5 @@
 ---
-const currentYear = new Date().getFullYear();
+const year = new Date().getFullYear();
 
 const socialLinks = [
   {
@@ -25,45 +25,18 @@ const socialLinks = [
 ];
 ---
 
-<footer class="border-t border-subtle bg-secondary mt-16">
-  <div class="container py-8">
-    <div class="flex flex-col md:flex-row justify-between items-center gap-4">
-      <!-- Copyright - Monospace -->
-      <p class="font-mono text-xs text-secondary">
-        © {currentYear} Anbu Thuran
-      </p>
-
-      <!-- Social Links -->
-      <div class="flex gap-4">
-        {
-          socialLinks.map((link) => (
-            <a
-              href={link.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={link.name}
-              class="p-2 rounded text-primary transition-all duration-200 hover:scale-110"
-            >
-              <svg
-                class="w-6 h-6"
-                fill="currentColor"
-                viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path d={link.icon} />
-              </svg>
-            </a>
-          ))
-        }
-      </div>
-
-      <!-- Email - Monospace -->
-      <a
-        href="mailto:tanbumails@gmail.com"
-        class="font-mono text-xs text-accent hover:opacity-80 transition-opacity"
-      >
-        Email me: tanbumails@gmail.com
-      </a>
-    </div>
-  </div>
+<footer class="footer">
+  <span>© {year} Anbu Thuran · <a href="mailto:tanbumails@gmail.com">tanbumails@gmail.com</a></span>
+  <span class="social">
+    {
+      socialLinks.map((l) => (
+        <a href={l.url} target="_blank" rel="noopener noreferrer" aria-label={l.name} title={l.name}>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d={l.icon} />
+          </svg>
+        </a>
+      ))
+    }
+  </span>
+  <a href="/" class="gameover">Game over · press start to play again ▶</a>
 </footer>

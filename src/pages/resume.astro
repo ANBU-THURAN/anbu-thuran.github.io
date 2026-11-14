@@ -1,0 +1,148 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../components/layout/Layout.astro';
+import { SKILLS } from '../data/skills';
+import { sortByDate, sortExperiences } from '../utils/sortByDate';
+import { monthYear, shortDuration } from '../utils/dates';
+
+const experiences = sortExperiences((await getCollection('experiences')).map((e) => ({ ...e, ...e.data })));
+// Total experience from the earliest start, rounded to the nearest half year.
+const firstStart = Math.min(...experiences.map((e) => e.data.startDate.getTime()));
+const totalMonths = (Date.now() - firstStart) / (1000 * 60 * 60 * 24 * 30.44);
+const years = Math.round(totalMonths / 6) / 2;
+
+const posts = sortByDate(await getCollection('blog', ({ data }) => !data.draft), 'data.pubDate');
+
+// Condensed from the experience write-ups in src/content/experiences.
+const HIGHLIGHTS: Record<string, string[]> = {
+  'software-engineer-ii': [
+    'One of the main engineers on Process Lens, an AI product in ARIS that scores business processes against configurable quality and compliance criteria with LLMs; responsible for its backend and logic as a whole. Designed the scoring and assessment profiles (custom criteria, multilingual results).',
+    'Built a document-understanding pipeline (OCR + vision models) so the AI can use attached documents as evidence; skips unchanged documents. Shipped to Kubernetes (Helm) and on-premises (Docker).',
+    'Multi-tenant data foundations across PostgreSQL, MSSQL and Oracle: versioned migrations with crash recovery, backup and restore.',
+    'Owned production reliability for AI features: fixed real incidents and cut per-call AI cost substantially. Java and Spring AI upgrades, integration tests, automated architecture rules.',
+    'Process-to-Agentic Automation (Innovation Week 2026): built the backend of an agent that redesigns existing business processes so AI agents handle suitable steps, estimates business impact and writes the result back into ARIS. Now continues as product work.',
+    'Dark Software Factory: proposed at Innovation Week 2026 and led a Claude Code plugin whose autonomous agents fix tickets test-first and open pull requests for human approval. Presented to leadership; now used by my team in its work.',
+    'Made the codebase ready for AI coding agents (instructions, ADRs, architecture rules, test guardrails); built shared skills, plugins and guides for colleagues. 300+ merged PRs and a regular reviewer.',
+  ],
+  'software-engineer-i': [
+    'RAG for the Document Storage service across thousands of enterprise documents: ingestion pipeline (parsing, chunking, embedding storage) and an LLM-as-judge evaluation that chose the production configuration.',
+    'Improved document search, including full-text and presentation content search.',
+    'Security: JWT generation and validation; external penetration-test findings on tokens, sessions, account enumeration and cookies.',
+    'Identity across SAML, SCIM, LDAP and OAuth; licensing APIs, update automation, tenant coordination, enterprise escalations.',
+    'Core member of an early Agentic AI team (agents, skills, MCP servers with Claude Code). Led an AI innovation award entry on spec-driven agents.',
+  ],
+  'swe-internship': [
+    'Environment-level limits for users and documents; audit events for SCIM bearer token generation and deletion.',
+    'Core configuration mechanism that auto-updates production; security fixes and dependency upgrades.',
+  ],
+};
+---
+
+<Layout title="Résumé" description="Anbu Thuran, Software Engineer II. One clean page: experience, skills, education and writing.">
+  <div class="express-note no-print" id="express-note" hidden>
+    <span>🛗 You took the Recruiter Express. No shame. The concierge just looks a little disappointed.</span>
+    <a href="/">← Back to the Grand Tour</a>
+  </div>
+  <div class="resume">
+    <header class="resume-head">
+      <div>
+        <h1>Anbu Thuran</h1>
+        <div class="role">Software Engineer II · Backend & AI systems</div>
+      </div>
+      <div class="resume-contact">
+        <a href="mailto:tanbumails@gmail.com">tanbumails@gmail.com</a><br />
+        <a href="https://www.linkedin.com/in/anbu-thuran/" target="_blank" rel="noopener">linkedin.com/in/anbu-thuran</a><br />
+        <a href="https://github.com/ANBU-THURAN" target="_blank" rel="noopener">github.com/ANBU-THURAN</a><br />
+        <a href="https://medium.com/@techtopics" target="_blank" rel="noopener">medium.com/@techtopics</a>
+      </div>
+    </header>
+
+    <div class="resume-grid">
+      <div>
+        <section>
+          <h2>Summary</h2>
+          <p class="summary">
+            Software engineer with {years}+ years of experience building backend and AI systems for ARIS, an enterprise BPM suite: Java and Spring Boot services, AI features on Claude and AWS Bedrock, RAG and agentic workflows in production, and the tooling that helps teams ship safely with AI coding agents.
+          </p>
+        </section>
+
+        <section>
+          <h2>Experience</h2>
+          {
+            experiences.map((e) => (
+              <div class="job">
+                <div class="job-head">
+                  <h3>
+                    {e.data.role} <span class="dur">· {shortDuration(e.data.startDate, e.data.endDate, e.data.current)}</span>
+                  </h3>
+                  <span class="when">
+                    {monthYear(e.data.startDate)} – {e.data.current || !e.data.endDate ? 'Present' : monthYear(e.data.endDate)}
+                  </span>
+                </div>
+                <div class="co">{e.data.company}</div>
+                <ul>
+                  {(HIGHLIGHTS[e.slug] ?? []).map((h) => (
+                    <li>{h}</li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </section>
+
+      </div>
+
+      <aside>
+        <section>
+          <h2>Skills</h2>
+          <ul class="skill-list">
+            {
+              Object.entries(SKILLS).map(([cat, items]) => (
+                <li>
+                  <strong>{cat}</strong>
+                  <span>{items.join(', ')}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+        <section>
+          <h2>Writing</h2>
+          <ul>
+            {
+              posts.map((p) => (
+                <li>
+                  <a href={`/blog/${p.slug}`}>{p.data.title}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+        <section>
+          <h2>Education</h2>
+          <p>
+            <strong>B.E. Computer Science</strong><br />
+            Bannari Amman Institute of Technology<br />
+            <span class="muted">2020 – 2024 · CGPA 8.9 / 10</span>
+          </p>
+        </section>
+        <section>
+          <h2>Also</h2>
+          <ul>
+            <li>300+ merged pull requests</li>
+            <li>500+ problems solved on LeetCode</li>
+            <li>Chess, 1680 on chess.com</li>
+            <li>Football, 10+ years</li>
+          </ul>
+        </section>
+        <div class="no-print" style="display:flex;flex-direction:column;gap:8px">
+          <button class="btn" onclick="window.print()">⎙ Print / save PDF</button>
+          <a class="btn ghost" href="/">▶ Take the Grand Tour instead</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <script>
+    if (new URLSearchParams(location.search).has('express')) document.getElementById('express-note')!.hidden = false;
+  </script>
+</Layout>

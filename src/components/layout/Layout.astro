@@ -19,12 +19,37 @@ const { title, description, image } = Astro.props;
     <BaseHead title={title} description={description} image={image} />
   </head>
   <body>
-    <div class="flex flex-col min-h-screen">
-      <Header />
-      <main class="flex-grow">
-        <slot />
-      </main>
-      <Footer />
-    </div>
+    <div class="progress" aria-hidden="true"></div>
+    <Header />
+    <main class="sheet">
+      <slot />
+    </main>
+    <Footer />
+    <a class="play-fab no-print" href="/" title="Take The Grand Tour">
+      <span class="lift">▶</span>
+      <span class="txt">Take the Grand Tour</span>
+    </a>
+    <script>
+      // scroll progress + reveal-on-scroll
+      const bar = document.querySelector<HTMLElement>('.progress');
+      const onScroll = () => {
+        const h = document.documentElement;
+        const p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+        bar?.style.setProperty('--p', String(p));
+      };
+      addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+      const io = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add('in');
+              io.unobserve(e.target);
+            }
+          }),
+        { rootMargin: '0px 0px -8% 0px' },
+      );
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    </script>
   </body>
 </html>

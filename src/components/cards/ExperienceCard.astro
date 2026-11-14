@@ -1,4 +1,6 @@
 ---
+import { duration, monthYear } from '../../utils/dates';
+
 interface Props {
   title: string;
   company: string;
@@ -9,94 +11,34 @@ interface Props {
   description: string;
   slug: string;
   logo?: string;
+  skills?: string[];
 }
 
-const { title, company, role, startDate, endDate, current, description, slug, logo } = Astro.props;
-
-const formatDate = (date: Date) => {
-  return new Intl.DateTimeFormat('en-US', {
-    year: 'numeric',
-    month: 'short',
-  }).format(date);
-};
-
-const startFormatted = formatDate(startDate);
-const endFormatted = current ? 'Present' : endDate ? formatDate(endDate) : 'Present';
-
-const calculateDuration = () => {
-  const end = current || !endDate ? new Date() : endDate;
-  const months = Math.round(
-      (end.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24 * 30)
-  );
-  const years = Math.floor(months / 12);
-  const remainingMonths = months % 12;
-
-  if (years === 0) {
-    return `${months} ${months === 1 ? 'month' : 'months'}`;
-  } else if (remainingMonths === 0) {
-    return `${years} ${years === 1 ? 'year' : 'years'}`;
-  } else {
-    return `${years} ${years === 1 ? 'year' : 'years'}, ${remainingMonths} ${remainingMonths === 1 ? 'month' : 'months'}`;
-  }
-};
-
-const duration = calculateDuration();
+const { company, role, startDate, endDate, current, description, slug, skills = [] } = Astro.props;
+const endLabel = current || !endDate ? 'Present' : monthYear(endDate);
 ---
 
-<article class="card">
-  <a href={`/experience/${slug}`} class="block group">
-    <div class="flex items-start gap-3 mb-2">
-      {logo && (
-        <img
-          src={logo}
-          alt={company}
-          class="w-10 h-10 border border-subtle rounded object-cover"
-        />
-      )}
-      <div class="flex-1 min-w-0">
-        <h3 class="font-mono text-lg font-semibold text-primary leading-snug group-hover:opacity-80 transition-opacity break-words">
-          {role}
-        </h3>
-        <p class="font-mono text-base text-secondary leading-snug truncate">
-          {company}
-        </p>
-      </div>
+<li class="tl-item reveal">
+  <div class="tl-year">
+    {startDate.getFullYear()}
+    <small>{current ? 'Now' : endDate ? `→ ${endDate.getFullYear()}` : ''}</small>
+  </div>
+  <a href={`/experience/${slug}`} class={`tl-card ${current ? 'now' : ''}`}>
+    <span class="go" aria-hidden="true">↗</span>
+    <h3>{role}</h3>
+    <div class="co">{company}</div>
+    <div class="dates">
+      {monthYear(startDate)} – {endLabel} · {duration(startDate, endDate, current)}
     </div>
-
-    <div class="flex items-center gap-2 mb-2 flex-wrap">
-      <time
-        datetime={startDate.toISOString()}
-        class="font-mono"
-      >
-        {startFormatted}
-      </time>
-      <span class="font-mono text-xs text-tertiary">-</span>
-      <time
-        datetime={endDate?.toISOString() || new Date().toISOString()}
-        class="font-mono"
-      >
-        {endFormatted}
-      </time>
-      {current && (
-        <span class="font-mono border-2 text-xs px-1.5 py-0.5 text-secondary rounded">
-          Current
-        </span>
-      )}
-      <span>•</span>
-      <span class="font-mono text-base text-tertiary">{duration}</span>
-    </div>
-
-    <p class="font-sans text-md text-secondary leading-normal line-clamp-3">
-      {description}
-    </p>
-    <a
-        href={`/experience/${slug}`}
-        class="flex items-center gap-2 font-mono text-xs text-accent hover:opacity-80 transition-opacity ml-auto"
-    >
-      Details
-      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-      </svg>
-    </a>
+    {description && <p>{description}</p>}
+    {
+      skills.length > 0 && (
+        <div class="chips">
+          {skills.map((s) => (
+            <span class="chip">{s}</span>
+          ))}
+        </div>
+      )
+    }
   </a>
-</article>
+</li>

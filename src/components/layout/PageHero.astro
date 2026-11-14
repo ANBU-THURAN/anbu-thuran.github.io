@@ -1,0 +1,17 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  floor?: string;
+  dot?: boolean;
+}
+const { eyebrow, title, floor, dot = true } = Astro.props;
+---
+
+<header class="hero">
+  {floor && <span class="hero-floor" aria-hidden="true">FLOOR {floor}</span>}
+  <p class="eyebrow rise">{eyebrow}</p>
+  <h1 class="rise d1">{title}{dot && <span class="dot">.</span>}</h1>
+  <div class="lede rise d2"><slot /></div>
+  <slot name="meta" />
+</header>

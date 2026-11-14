@@ -1,51 +1,54 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../../components/layout/Layout.astro';
+import PageHero from '../../components/layout/PageHero.astro';
 import ProjectCard from '../../components/cards/ProjectCard.astro';
 
-// Fetch all projects
 const allProjects = await getCollection('projects', ({ data }) => !data.draft);
 const sortedProjects = allProjects.sort((a, b) => a.data.order - b.data.order);
 ---
 
-<Layout
-  title="Projects"
-  description="A collection of projects showcasing my skills in software development, web applications, and innovative solutions."
->
-  <div class="container section">
-    <div class="max-w-6xl mx-auto">
-      <!-- Header -->
-      <header class="mb-12 animate-fade-in">
-        <h1 class="font-mono text-3xl font-bold mb-2">Projects</h1>
-        <p class="font-sans text-md text-secondary">
-          A showcase of my work in software development and innovative solutions
-        </p>
-      </header>
-
-      <!-- Projects Grid -->
+<Layout title="Projects" description="A collection of projects showcasing my skills in software development, web applications, and innovative solutions.">
+  <PageHero eyebrow="The kitchen · projects are dishes" title={sortedProjects.length ? 'Order up' : 'Scaffolding is still up'} floor="KIT">
+    <p>
+      {
+        sortedProjects.length
+          ? 'A showcase of my work in software development, cooked from the skills in the pantry.'
+          : 'New rooms get built overnight. This one is still under construction, but the kitchen in the game already serves a few dishes.'
+      }
+    </p>
+  </PageHero>
+  <div class="content">
+    <section class="section">
       {
         sortedProjects.length > 0 ? (
-          <div class="grid grid-cols-1 gap-4">
-            {sortedProjects.map((project, index) => (
-              <div class={`animate-fade-in delay-${(index % 6) + 1}`}>
-                <ProjectCard
-                  title={project.data.title}
-                  description={project.data.description}
-                  technologies={project.data.technologies}
-                  github={project.data.github}
-                  demo={project.data.demo}
-                  slug={project.slug}
-                  image={project.data.image}
-                />
-              </div>
-            ))}
-          </div>
+          sortedProjects.map((project) => (
+            <ProjectCard
+              title={project.data.title}
+              description={project.data.description}
+              technologies={project.data.technologies}
+              github={project.data.github}
+              demo={project.data.demo}
+              slug={project.slug}
+              image={project.data.image}
+            />
+          ))
         ) : (
-          <p class="font-sans text-base text-secondary text-center py-12">
-            No projects to display yet. Check back soon!
-          </p>
+          <div class="unit-card" style="max-width:360px">
+            <div class="top">
+              <span>THE GRAND TOUR / WORK ORDER</span>
+              <span class="marker">⚒</span>
+            </div>
+            <div class="label">STATUS</div>
+            <div class="big">Under construction</div>
+            <div class="label">MEANWHILE</div>
+            <div class="next">Cook something in the game.</div>
+            <div class="bottom">
+              <a href="/" style="text-decoration:none">TAKE THE GRAND TOUR ↗</a>
+            </div>
+          </div>
         )
       }
-    </div>
+    </section>
   </div>
 </Layout>

@@ -1,6 +1,6 @@
 ---
 title: "Software Engineer Internship"
-company: "Software AG"
+company: "SAG ARIS GmbH"
 role: "Software Engineer Internship"
 startDate: 2023-07-17
 endDate: 2024-06-02

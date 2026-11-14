@@ -173,14 +173,6 @@ export function apartment(engine: Engine): Room {
   cyl(vinyl, 0.08, 0.08, 0.025, C.accent, 0, 0, 0, { seg: 12 });
   const arm = box(rp, 0.03, 0.03, 0.34, '#c7ccc9', 0.32, 0.98, 0, { metalness: 0.8 });
   arm.rotation.y = 0.5;
-  const notes: THREE.Sprite[] = [];
-  for (let i = 0; i < 3; i++) {
-    const n = label(['♪', '♫', '♬'][i], { size: 0.35, bg: null, color: '#ffd29a' });
-    n.visible = false;
-    group.add(n);
-    notes.push(n);
-  }
-  let playing = false;
 
   // coffee machine on a little counter
   const counter = new THREE.Group();
@@ -260,7 +252,7 @@ export function apartment(engine: Engine): Room {
             store.open({
               kind: 'message',
               title: 'The hidden room.',
-              body: 'Behind the shelf: a football with ten years of scuffs on it, a chessboard frozen mid-game next to a note that says “1680 on chess.com, and climbing”, and a printout of a LeetCode profile with 500+ green squares.\n\nThe weirdest side projects are the ones that never had a repo.',
+              body: 'Behind the shelf: a football with ten years of scuffs on it, a chessboard frozen mid-game next to a note that says “1924 rapid on chess.com, top 0.1%”, and a printout of a LeetCode profile with 500+ green squares.\n\nThe weirdest side projects are the ones that never had a repo.',
               cta: { label: 'LeetCode profile', href: 'https://leetcode.com/u/tanbumails/' },
             });
             return;
@@ -294,16 +286,12 @@ export function apartment(engine: Engine): Room {
         id: 'record',
         pos: new THREE.Vector3(-1.0, 0, 5.0),
         height: 1.8,
-        label: () => (playing ? 'Lift the needle' : 'Drop the needle on the record'),
+        label: 'Flip through the records',
         action: () => {
-          playing = !playing;
+          audio.sfx('open');
           markApartmentUsed('record');
-          if (playing) {
-            audio.init();
-            audio.loop('lofi');
-            store.achieve('vinyl');
-            store.toast('Now playing', 'Lo-fi, generated live by your browser. No two loops alike.', '🎵');
-          } else audio.stop('lofi');
+          store.achieve('vinyl');
+          store.open({ kind: 'record' });
         },
       },
       {
@@ -334,20 +322,11 @@ export function apartment(engine: Engine): Room {
     },
     exit() {
       window.removeEventListener('tb:secret', onSecret);
-      audio.stop('lofi');
       audio.stop('rain');
-      playing = false;
     },
     update(dt, t) {
-      if (playing) {
-        vinyl.rotation.y += dt * 3.5;
-        notes.forEach((n, i) => {
-          n.visible = true;
-          const k = (t * 0.6 + i / 3) % 1;
-          n.position.set(-1.0 + Math.sin(k * 6 + i) * 0.4, 1.3 + k * 1.8, 4.2);
-          (n.material as THREE.SpriteMaterial).opacity = 1 - k;
-        });
-      } else notes.forEach((n) => (n.visible = false));
+      // the turntable spins while the record crate is open
+      if (store.get().ui.overlay?.kind === 'record') vinyl.rotation.y += dt * 3.5;
       shelfPivot.rotation.y += ((shelfOpen ? -1.25 : 0) - shelfPivot.rotation.y) * Math.min(1, dt * 3);
       secretGlow.intensity = shelfOpen ? 8 + Math.sin(t * 4) : 0;
       (opening.material as THREE.MeshStandardMaterial).emissiveIntensity = shelfOpen ? 0.5 : 0;

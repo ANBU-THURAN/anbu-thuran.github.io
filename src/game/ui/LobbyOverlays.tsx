@@ -51,11 +51,14 @@ export function LiftPanel() {
       <div className="tb-lift">
         {[...FLOORS].sort((a, b) => floorRank(b.id) - floorRank(a.id)).map((f) => {
           const open = unlocked.includes(f.id);
-          const done = f.stamp && stamps[f.stamp];
+          const done = Boolean(f.stamp && stamps[f.stamp]);
+          const here = room === f.id;
+          // status light: green once the floor's stamp is earned, amber while it still has work
+          const light = done ? 'done' : open && f.stamp ? 'todo' : 'off';
           return (
             <button
               key={f.id}
-              className={`tb-lift-btn ${open ? '' : 'locked'} ${room === f.id ? 'here' : ''} ${pressed === f.id ? 'pressed' : ''}`}
+              className={`tb-lift-btn ${open ? '' : 'locked'} ${here ? 'here' : ''} ${done ? 'done' : ''} ${pressed === f.id ? 'pressed' : ''}`}
               onClick={() => go(f.id)}
             >
               <span className="tb-lift-no">{FLOOR_NO[f.id]}</span>
@@ -63,7 +66,12 @@ export function LiftPanel() {
                 <strong>{f.name}</strong>
                 <small>{open ? f.tagline : REQUIRES[f.id]}</small>
               </span>
-              <span className="tb-lift-state">{room === f.id ? 'YOU ARE HERE' : done ? '✓ STAMPED' : open ? '' : '🔒'}</span>
+              <span className="tb-lift-state">
+                {done && <span className="tb-lift-cleared">✓ Cleared</span>}
+                {here && <span className="tb-lift-here">You are here</span>}
+                {!open && '🔒'}
+              </span>
+              <span className={`tb-lift-led ${light}`} title={done ? 'Floor cleared' : light === 'todo' ? 'Not cleared yet' : undefined} />
             </button>
           );
         })}

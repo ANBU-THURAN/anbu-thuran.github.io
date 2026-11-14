@@ -1,6 +1,6 @@
 import type { PortfolioData } from '../content';
 import { useGame } from '../store';
-import { Bookshelf, Desk, WindowView } from './ApartmentOverlays';
+import { Bookshelf, Desk, RecordCrate, WindowView } from './ApartmentOverlays';
 import { Crt, YearDial, YearMemories } from './ArchiveOverlays';
 import { Scroll } from './BossHud';
 import { KitchenOverlay } from './KitchenOverlay';
@@ -49,6 +49,8 @@ export function Overlays({ data }: { data: PortfolioData }) {
       return <Desk />;
     case 'window':
       return <WindowView />;
+    case 'record':
+      return <RecordCrate />;
     case 'dish':
       return <DishAssembly />;
     case 'contact':

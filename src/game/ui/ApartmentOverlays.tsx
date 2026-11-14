@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { audio } from '../audio';
-import { BOOKS, PERSON } from '../content';
+import { BOOKS, PERSON, RECORDS } from '../content';
 import { store } from '../store';
 import { useGithub } from './LobbyOverlays';
 import { Modal } from './Modal';
@@ -39,6 +39,39 @@ export function Bookshelf() {
         </div>
       ) : (
         <p className="tb-small">Pull a book off the shelf. Careful, one of them isn't a book.</p>
+      )}
+    </Modal>
+  );
+}
+
+export function RecordCrate() {
+  const [pulled, setPulled] = useState<number | null>(null);
+  const rec = pulled === null ? null : RECORDS[pulled];
+  return (
+    <Modal eyebrow="Unit 024 · the record crate" title="Songs on repeat.">
+      <div className="tb-crate">
+        {RECORDS.map((r, i) => (
+          <button
+            key={r.title}
+            className={`tb-sleeve ${pulled === i ? 'out' : ''}`}
+            style={{ ['--c' as any]: r.color }}
+            onClick={() => {
+              audio.sfx('blip');
+              setPulled(i);
+            }}
+          >
+            <span className="tb-sleeve-disc" aria-hidden="true" />
+            <span className="tb-sleeve-title">{r.title}</span>
+            <span className="tb-sleeve-artist">{r.artist}</span>
+          </button>
+        ))}
+      </div>
+      {rec ? (
+        <p className="tb-crate-now" key={rec.title}>
+          ● On the turntable: <strong>{rec.title}</strong> by {rec.artist}
+        </p>
+      ) : (
+        <p className="tb-small">Flip through the crate. These are the songs that never leave the rotation.</p>
       )}
     </Modal>
   );

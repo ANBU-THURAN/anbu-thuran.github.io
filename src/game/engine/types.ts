@@ -30,7 +30,7 @@ export interface Room {
   bg: string;
   fog?: { color: string; near: number; far: number };
   zoom?: number;
-  ambience?: ('rain' | 'alarm' | 'hum' | 'lofi' | 'wind' | 'boiler')[];
+  ambience?: ('rain' | 'alarm' | 'hum' | 'wind' | 'boiler')[];
   camera?: THREE.Camera;
   hidePlayer?: boolean;
   noInput?: boolean;

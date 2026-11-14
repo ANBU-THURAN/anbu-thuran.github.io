@@ -208,49 +208,58 @@ export function KitchenOverlay({ data }: { data: PortfolioData }) {
               {signatureDone} / {SIGNATURE.length} signature dishes
             </span>
           </div>
-          {recipe.signature ? (
-            <div className="tb-book-page" key={recipe.id}>
-              <span className="tb-book-tag">Signature dish · cook it</span>
-              <span className="tb-book-emoji">{cooked.includes(recipe.id) ? recipe.emoji : '?'}</span>
-              <h4>{recipe.dish}</h4>
-              <p className="tb-book-hint">“{recipe.hint}”</p>
-              <p className="tb-book-count">{recipe.ingredients.length} ingredients</p>
-              <div className="tb-book-slots">
-                {recipe.ingredients.map((ing, i) => {
-                  const known = cooked.includes(recipe.id) || i < (hints[recipe.id] ?? 0);
-                  return (
-                    <button
-                      key={i}
-                      className={`tb-book-slot ${known ? 'known' : ''}`}
-                      disabled={!known || cooking}
-                      onClick={() => known && !pot.includes(ing) && toggle(ing)}
-                      title={known ? `Add ${ing} to the pot` : 'Burn a dish with this page open to reveal it'}
-                    >
-                      {known ? ing : '?'}
-                    </button>
-                  );
-                })}
-              </div>
-              {cooked.includes(recipe.id) && <span className="tb-book-done">COOKED ✓</span>}
-            </div>
-          ) : (
-            <div className="tb-book-page" key={recipe.id}>
-              <span className="tb-book-tag menu">{recipe.secret ? 'Secret recipe' : 'From the menu · read it'}</span>
-              <span className="tb-book-emoji">{recipe.emoji}</span>
-              <h4>{recipe.dish}</h4>
-              <p className="tb-book-blurb">{recipe.blurb}</p>
-              <div className="tb-book-slots">
-                {recipe.ingredients.map((ing) => (
-                  <span key={ing} className="tb-book-slot known static">
-                    {ing}
-                  </span>
-                ))}
-              </div>
-              <a className="tb-book-link" href={recipe.link} target="_blank" rel="noopener">
-                {recipe.linkLabel} ↗
-              </a>
-            </div>
-          )}
+          {/* Every page is stacked in the same grid cell and only the open one is
+              visible, so the book is always as tall as its longest page and the
+              page-turn buttons never move. */}
+          <div className="tb-book-stack">
+            {listed.map((r) => {
+              const open = r.id === recipe.id;
+              const cls = `tb-book-page ${open ? 'on' : ''}`;
+              return r.signature ? (
+                <div className={cls} key={r.id} aria-hidden={!open}>
+                  <span className="tb-book-tag">Signature dish · cook it</span>
+                  <span className="tb-book-emoji">{cooked.includes(r.id) ? r.emoji : '?'}</span>
+                  <h4>{r.dish}</h4>
+                  <p className="tb-book-hint">“{r.hint}”</p>
+                  <p className="tb-book-count">{r.ingredients.length} ingredients</p>
+                  <div className="tb-book-slots">
+                    {r.ingredients.map((ing, i) => {
+                      const known = cooked.includes(r.id) || i < (hints[r.id] ?? 0);
+                      return (
+                        <button
+                          key={i}
+                          className={`tb-book-slot ${known ? 'known' : ''}`}
+                          disabled={!known || cooking}
+                          onClick={() => known && !pot.includes(ing) && toggle(ing)}
+                          title={known ? `Add ${ing} to the pot` : 'Burn a dish with this page open to reveal it'}
+                        >
+                          {known ? ing : '?'}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {cooked.includes(r.id) && <span className="tb-book-done">COOKED ✓</span>}
+                </div>
+              ) : (
+                <div className={cls} key={r.id} aria-hidden={!open}>
+                  <span className="tb-book-tag menu">{r.secret ? 'Secret recipe' : 'From the menu · read it'}</span>
+                  <span className="tb-book-emoji">{r.emoji}</span>
+                  <h4>{r.dish}</h4>
+                  <p className="tb-book-blurb">{r.blurb}</p>
+                  <div className="tb-book-slots">
+                    {r.ingredients.map((ing) => (
+                      <span key={ing} className="tb-book-slot known static">
+                        {ing}
+                      </span>
+                    ))}
+                  </div>
+                  <a className="tb-book-link" href={r.link} target="_blank" rel="noopener">
+                    {r.linkLabel} ↗
+                  </a>
+                </div>
+              );
+            })}
+          </div>
           <div className="tb-book-nav">
             <button className="tb-btn ghost sm" onClick={() => setPage((p) => (p - 1 + listed.length) % listed.length)}>
               ←

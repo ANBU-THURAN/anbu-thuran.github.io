@@ -413,7 +413,7 @@ export const KB: KbEntry[] = [
   },
   {
     keys: ['hobby', 'hobbies', 'football', 'chess', 'fun', 'free time', 'sport'],
-    answer: 'I have played football regularly for over 10 years and follow the leagues. In chess I am rated 1680 on chess.com.',
+    answer: 'I have played football regularly for over 10 years and follow the leagues. In chess my rapid rating peaked at 1924 on chess.com, the top 0.1% of players there.',
   },
   {
     keys: ['write', 'blog', 'medium', 'article', 'writing'],
@@ -549,7 +549,7 @@ export const YEARS: YearRoom[] = [
     palette: { floor: '#8e8a7b', wall: '#9d9784', accent: '#7c5a36' },
     memories: [
       'Algorithms, data structures, operating systems, software engineering.',
-      'Chess on the side, the habit that became a 1680 rating.',
+      'Chess on the side, the habit that became a 1924 rapid peak on chess.com (top 0.1%).',
     ],
     lesson: 'Understand how things work underneath.',
     props: ['chess', 'books'],
@@ -614,6 +614,15 @@ export const RESTART_MOCKS = [
 /* Apartment                                                           */
 /* ------------------------------------------------------------------ */
 
+/** The record crate next to the turntable in Unit 024: songs on repeat. */
+export const RECORDS: { title: string; artist: string; color: string }[] = [
+  { title: 'Perfect', artist: 'Ed Sheeran', color: '#c9a227' },
+  { title: "Fallin' All In You", artist: 'Shawn Mendes', color: '#3f6f6a' },
+  { title: 'Ordinary', artist: 'Alex Warren', color: '#dd784b' },
+  { title: 'Another Love', artist: 'Tom Odell', color: '#5b6f8f' },
+  { title: 'Imagination', artist: 'Shawn Mendes', color: '#8f3f4f' },
+];
+
 export const BOOKS = [
   {
     id: 'problem',
@@ -671,7 +680,7 @@ export const ACHIEVEMENTS: Record<string, { title: string; desc: string }> = {
   restart: { title: 'Insanity', desc: 'Restarted the server 5 times.' },
   coffee: { title: 'Jittery', desc: 'Drank too much coffee.' },
   bookworm: { title: 'Wrong Book', desc: 'Found the hidden room behind the shelf.' },
-  vinyl: { title: 'Now Playing', desc: 'Dropped the needle on the record.' },
+  vinyl: { title: 'Crate Digger', desc: 'Flipped through the record collection.' },
   transmit: { title: 'Signal Sent', desc: 'Fixed the dish and transmitted a message.' },
   express: { title: 'Busy Person', desc: 'Took the Recruiter Express.' },
   credits: { title: 'Thanks For Playing', desc: 'Watched the credits roll.' },

@@ -161,6 +161,7 @@ function Hud() {
   const tools = useGame((s) => s.progress.tools);
   const muted = useGame((s) => s.ui.muted);
   const floor = FLOORS.find((f) => f.id === room);
+  const cleared = Boolean(floor?.stamp && stamps[floor.stamp]);
   if (room === 'finale') return null;
   return (
     <>
@@ -172,6 +173,11 @@ function Hud() {
             <strong>{floor?.name}</strong>
             <small>{floor?.tagline}</small>
           </span>
+          {cleared && (
+            <span className="tb-floor-cleared" title="You've finished this floor">
+              <i /> Cleared
+            </span>
+          )}
         </div>
       </div>
       <div className="tb-hud-right">
@@ -273,7 +279,7 @@ function Express() {
           <h2>
             Delivering one clean page<span>.</span>
           </h2>
-          <p>No shame. The concierge just looks a little disappointed.</p>
+          <p>Good call. Everything that matters, on one page. The building stays open if you want to explore later.</p>
           <div className="tb-express-bar">
             <i />
           </div>

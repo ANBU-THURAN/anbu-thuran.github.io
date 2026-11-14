@@ -384,15 +384,23 @@
   font-size: 11px;
   opacity: 0.8;
 }
+.tb-book-stack {
+  display: grid;
+}
 .tb-book-page {
+  grid-area: 1 / 1;
   position: relative;
   background: #fffaf0;
   color: var(--ink);
   border-radius: 3px;
   padding: 16px;
   min-height: 210px;
-  animation: tb-page 0.4s both;
   transform-origin: left;
+  visibility: hidden;
+}
+.tb-book-page.on {
+  visibility: visible;
+  animation: tb-page 0.4s both;
 }
 @keyframes tb-page {
   from { transform: perspective(600px) rotateY(-60deg); opacity: 0; }
@@ -980,6 +988,79 @@
   margin: 0 0 8px;
 }
 
+/* ---------------- Record crate ---------------- */
+.tb-crate {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 14px;
+  padding: 18px 16px 16px;
+  margin-bottom: 16px;
+  background: #8a5a3b;
+  border-bottom: 12px solid #6b4128;
+  border-radius: 6px 6px 0 0;
+}
+.tb-sleeve {
+  position: relative;
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 12px;
+  border: 0;
+  border-radius: 3px;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--c) 82%, #fff), var(--c) 55%, color-mix(in srgb, var(--c) 70%, #000));
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.tb-sleeve:hover {
+  transform: translateY(-6px);
+}
+.tb-sleeve.out {
+  transform: translateY(-10px) rotate(-2deg);
+}
+/* the record peeking out of the sleeve, sliding out when it's pulled */
+.tb-sleeve-disc {
+  position: absolute;
+  top: 10%;
+  right: 8%;
+  width: 46%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--c) 0 16%, #111 17% 30%, #1d1d1d 31% 34%, #111 35% 100%);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  transition: transform 0.35s ease;
+}
+.tb-sleeve.out .tb-sleeve-disc {
+  transform: translateX(14%) rotate(120deg);
+  animation: tb-spin 2.4s linear infinite 0.35s;
+}
+@keyframes tb-spin {
+  from { transform: translateX(14%) rotate(0deg); }
+  to { transform: translateX(14%) rotate(360deg); }
+}
+.tb-sleeve-title {
+  position: relative;
+  font: 400 16px/1.15 var(--serif);
+  letter-spacing: -0.02em;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+.tb-sleeve-artist {
+  position: relative;
+  font: 800 9.5px/1 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+.tb-crate-now {
+  margin: 0;
+  font-size: 14px;
+  animation: tb-fadein 0.3s both;
+}
+
 /* ---------------- Roof ---------------- */
 .tb-assembly {
   display: grid;
@@ -1109,17 +1190,39 @@
   animation: tb-fadein 1.5s both;
   user-select: text;
 }
-.tb-credits-roll {
+.tb-credits-scroll {
   position: absolute;
-  left: 50%;
+  inset: 0;
+  overflow: hidden;
+}
+/* once the roll has settled the credits can be scrolled on short screens */
+.tb-credits-scroll.rolled {
+  overflow-y: auto;
+}
+.tb-credits-roll {
   width: min(640px, calc(100vw - 32px));
-  transform: translateX(-50%);
+  margin: 0 auto;
+  /* leave room under the text for the pinned button bar */
+  padding: 9vh 0 128px;
   text-align: center;
-  animation: tb-roll 20s cubic-bezier(0.2, 0.6, 0.35, 1) both;
+  animation: tb-roll 16s cubic-bezier(0.2, 0.6, 0.35, 1) both;
+}
+.tb-credits-scroll.rolled .tb-credits-roll {
+  animation: none;
 }
 @keyframes tb-roll {
-  from { top: 100%; }
-  to { top: 50%; transform: translate(-50%, -50%); }
+  from { transform: translateY(100vh); }
+  to { transform: none; }
+}
+/* The buttons sit outside the roll, pinned to the bottom, so they are always reachable. */
+.tb-credits-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 40px 16px 22px;
+  background: linear-gradient(180deg, rgba(5, 8, 20, 0), rgba(5, 8, 20, 0.92) 45%);
+  animation: tb-rise 0.8s 2.5s both;
 }
 .tb-credits h1 {
   font-family: var(--serif);
@@ -1167,6 +1270,21 @@
 }
 .tb-credits .tb-btn.ghost {
   color: #f7f7ef;
+}
+@media (max-height: 760px) {
+  .tb-credits h1 {
+    font-size: clamp(44px, 6vw, 64px);
+  }
+  .tb-cr-sub {
+    margin-bottom: 24px;
+  }
+  .tb-credits dl {
+    margin-bottom: 28px;
+  }
+  .tb-big-final {
+    padding: 26px 20px;
+    font-size: clamp(20px, 3vw, 30px);
+  }
 }
 
 @media (max-width: 860px) {

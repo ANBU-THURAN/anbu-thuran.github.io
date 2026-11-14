@@ -143,7 +143,7 @@ class Audio {
   }
 
   /** Looping ambience. Idempotent per name. */
-  loop(name: 'rain' | 'alarm' | 'hum' | 'lofi' | 'wind' | 'boiler') {
+  loop(name: 'rain' | 'alarm' | 'hum' | 'wind' | 'boiler') {
     if (!this.ctx || !this.master || this.loops.has(name)) return;
     const ctx = this.ctx;
     const out = ctx.createGain();
@@ -209,53 +209,6 @@ class Audio {
       };
       tick();
       timer = window.setInterval(tick, 420);
-    } else if (name === 'lofi') {
-      // A tiny generative lo-fi loop: soft chords, a lazy kick, vinyl crackle.
-      noise(3000, 'highpass', 0.012);
-      const chords = [
-        [220, 261.6, 329.6, 392],
-        [174.6, 220, 261.6, 329.6],
-        [196, 246.9, 293.7, 370],
-        [164.8, 196, 246.9, 293.7],
-      ];
-      let step = 0;
-      const bar = () => {
-        const t = ctx.currentTime + 0.05;
-        const chord = chords[step % chords.length];
-        chord.forEach((f, i) => {
-          const o = ctx.createOscillator();
-          o.type = 'triangle';
-          o.frequency.value = f;
-          o.detune.value = Math.random() * 12 - 6;
-          const g = ctx.createGain();
-          g.gain.setValueAtTime(0.0001, t + i * 0.03);
-          g.gain.exponentialRampToValueAtTime(0.03, t + 0.1 + i * 0.03);
-          g.gain.exponentialRampToValueAtTime(0.0001, t + 2.3);
-          const lp = ctx.createBiquadFilter();
-          lp.type = 'lowpass';
-          lp.frequency.value = 1100;
-          o.connect(lp).connect(g).connect(out);
-          o.start(t);
-          o.stop(t + 2.4);
-        });
-        for (let b = 0; b < 4; b++) {
-          const kt = t + b * 0.6;
-          if (b === 0 || b === 2) {
-            const k = ctx.createOscillator();
-            const kg = ctx.createGain();
-            k.frequency.setValueAtTime(110, kt);
-            k.frequency.exponentialRampToValueAtTime(40, kt + 0.2);
-            kg.gain.setValueAtTime(0.12, kt);
-            kg.gain.exponentialRampToValueAtTime(0.0001, kt + 0.25);
-            k.connect(kg).connect(out);
-            k.start(kt);
-            k.stop(kt + 0.3);
-          }
-        }
-        step++;
-      };
-      bar();
-      timer = window.setInterval(bar, 2400);
     }
 
     this.loops.set(name, {

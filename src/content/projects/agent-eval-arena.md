@@ -6,6 +6,7 @@ github: "https://github.com/ANBU-THURAN/agent-eval-arena"
 demo: "https://agent-eval-arena.onrender.com/leaderboard"
 featured: true
 order: 1
+draft: true
 ---
 
 ## Project Overview

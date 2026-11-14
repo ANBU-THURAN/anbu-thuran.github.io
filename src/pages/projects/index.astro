@@ -4,7 +4,7 @@ import Layout from '../../components/layout/Layout.astro';
 import ProjectCard from '../../components/cards/ProjectCard.astro';
 
 // Fetch all projects
-const allProjects = await getCollection('projects');
+const allProjects = await getCollection('projects', ({ data }) => !data.draft);
 const sortedProjects = allProjects.sort((a, b) => a.data.order - b.data.order);
 ---
 

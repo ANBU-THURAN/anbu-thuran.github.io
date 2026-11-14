@@ -9,7 +9,7 @@ import {sortByDate, sortExperiences} from '../utils/sortByDate';
 
 // Fetch all content
 const allBlogPosts = await getCollection('blog', ({data}) => !data.draft);
-const allProjects = await getCollection('projects');
+const allProjects = await getCollection('projects', ({data}) => !data.draft);
 const allExperiences = await getCollection('experiences');
 
 // Sort and filter
@@ -63,55 +63,52 @@ const skills = {
                 >
                     Blogs
                 </a>
-                <a
-                        href="#projects"
-                        class="btn"
-                >
-                    Projects
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="section bg-secondary">
-        <div class="container">
-            <div class="max-w-6xl mx-auto py-6">
-                <div class="flex items-center justify-between mb-8">
-                    <h2 class="font-mono text-2xl font-bold">Projects</h2>
+                {displayProjects.length > 0 && (
                     <a
-                            href="/projects"
-                            class="font-mono text-md text-accent hover:opacity-80 transition-opacity"
+                            href="#projects"
+                            class="btn"
                     >
-                        View All →
+                        Projects
                     </a>
-                </div>
-
-                {
-                    displayProjects.length > 0 ? (
-                            <div class="grid grid-cols-1 gap-4">
-                                {displayProjects.map((project, index) => (
-                                        <div class={`animate-fade-in delay-${(index % 6) + 1}`}>
-                                            <ProjectCard
-                                                    title={project.data.title}
-                                                    description={project.data.description}
-                                                    technologies={project.data.technologies}
-                                                    github={project.data.github}
-                                                    demo={project.data.demo}
-                                                    slug={project.slug}
-                                                    image={project.data.image}
-                                            />
-                                        </div>
-                                ))}
-                            </div>
-                    ) : (
-                            <p class="font-sans text-base text-secondary text-center py-8">No projects yet. Check back
-                                soon!</p>
-                    )
-                }
+                )}
             </div>
         </div>
     </section>
+
+    <!-- Projects Section (hidden when there are no published projects) -->
+    {displayProjects.length > 0 && (
+        <section id="projects" class="section bg-secondary">
+            <div class="container">
+                <div class="max-w-6xl mx-auto py-6">
+                    <div class="flex items-center justify-between mb-8">
+                        <h2 class="font-mono text-2xl font-bold">Projects</h2>
+                        <a
+                                href="/projects"
+                                class="font-mono text-md text-accent hover:opacity-80 transition-opacity"
+                        >
+                            View All →
+                        </a>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-4">
+                        {displayProjects.map((project, index) => (
+                                <div class={`animate-fade-in delay-${(index % 6) + 1}`}>
+                                    <ProjectCard
+                                            title={project.data.title}
+                                            description={project.data.description}
+                                            technologies={project.data.technologies}
+                                            github={project.data.github}
+                                            demo={project.data.demo}
+                                            slug={project.slug}
+                                            image={project.data.image}
+                                    />
+                                </div>
+                        ))}
+                    </div>
+                </div>
+            </div>
+        </section>
+    )}
 
     <!-- Experience Section -->
     <section class="container section">

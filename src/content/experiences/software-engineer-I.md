@@ -11,7 +11,7 @@ skills: ["Java", "Spring", "Spring boot", "ReactJS", "ElasticSearch", "Zookeeper
 
 ### ARIS
 
-My main work was focused on ARIS, the product of SAG ARIS GmbH. ARIS is a BPM application that helps to turn your processes into value. By managing the entire process lifecycle with a single, integrated suite, ARIS enables you to define, analyze, simulate, optimize and control your processes.
+My main work was focused on ARIS. ARIS is a BPM application that helps to turn your processes into value. By managing the entire process lifecycle with a single, integrated suite, ARIS enables you to define, analyze, simulate, optimize and control your processes.
 
 ### My Role
 As a Software Engineer, my primary focus is on backend microservices that power critical parts of the ARIS platform, including User Management, Document Storage, Tenant Management, Elasticsearch, ZooKeeper, and Collaboration services. I also contribute to frontend tasks when required.

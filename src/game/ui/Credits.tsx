@@ -25,7 +25,7 @@ export function Credits() {
             <dd>{PERSON.name}</dd>
             <dt>Role</dt>
             <dd>
-              {PERSON.title}, {PERSON.company}
+              {PERSON.title}
             </dd>
             <dt>Server Room</dt>
             <dd>Identity, AI scoring, documents, search, tenant data, deploys</dd>

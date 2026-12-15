@@ -39,7 +39,6 @@ export interface PortfolioData {
 export const PERSON = {
   name: 'Anbu Thuran',
   title: 'Software Engineer II',
-  company: 'SAG ARIS GmbH',
   email: 'tanbumails@gmail.com',
   github: 'https://github.com/ANBU-THURAN',
   githubUser: 'ANBU-THURAN',
@@ -435,7 +434,7 @@ export const KB: KbEntry[] = [
   {
     keys: ['who', 'about', 'yourself', 'introduce', 'hello', 'hi', 'hey'],
     answer:
-      "Hi, I'm a pocket-sized Anbu. Software Engineer II at SAG ARIS GmbH, building backend and AI systems. Ask me what I'm working on now, about the Dark Software Factory, the hardest bug, or whether I'd fit your team.",
+      "Hi, I'm a pocket-sized Anbu. Software Engineer II, building backend and AI systems. Ask me what I'm working on now, about the Dark Software Factory, the hardest bug, or whether I'd fit your team.",
   },
 ];
 
@@ -469,7 +468,7 @@ export interface YearRoom {
 export const YEARS: YearRoom[] = [
   {
     year: '2026',
-    title: 'Software Engineer II · SAG ARIS GmbH',
+    title: 'Software Engineer II',
     light: 1,
     palette: { floor: '#e9ede8', wall: '#fcfcf9', accent: '#dd784b' },
     memories: [
@@ -487,7 +486,7 @@ export const YEARS: YearRoom[] = [
   },
   {
     year: '2025',
-    title: 'Software Engineer I · SAG ARIS GmbH',
+    title: 'Software Engineer I',
     light: 0.85,
     palette: { floor: '#e3e5dc', wall: '#f2f0e6', accent: '#dd784b' },
     memories: [
@@ -509,7 +508,7 @@ export const YEARS: YearRoom[] = [
     palette: { floor: '#d9d8cc', wall: '#e6e2d3', accent: '#c9a227' },
     memories: [
       'Graduated: B.E. Computer Science, Bannari Amman Institute of Technology, CGPA 8.9 / 10.',
-      'Joined SAG ARIS GmbH as Software Engineer I in June.',
+      'Joined full-time as Software Engineer I in June.',
     ],
     lesson: 'Write clean, maintainable code.',
     props: ['cap', 'badge', 'boxes'],
@@ -517,7 +516,7 @@ export const YEARS: YearRoom[] = [
   },
   {
     year: '2023',
-    title: 'SWE Intern · SAG ARIS GmbH',
+    title: 'SWE Intern',
     light: 0.52,
     palette: { floor: '#c9c5b5', wall: '#d6d0bc', accent: '#b9773f' },
     memories: [

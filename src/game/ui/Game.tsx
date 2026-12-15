@@ -109,7 +109,7 @@ function Boot() {
           The Grand Tour<span>.</span>
         </h1>
         <p className="tb-boot-lede">
-          You are about to spawn as a tiny visitor in the lobby of a living apartment building. <strong>Every room is a playable level built out of the work of {PERSON.name}</strong>, {PERSON.title} at {PERSON.company}. Walk, open doors, fix production, cook projects, talk to robots, fight a bug, and earn your way to the roof.
+          You are about to spawn as a tiny visitor in the lobby of a living apartment building. <strong>Every room is a playable level built out of the work of {PERSON.name}</strong>, {PERSON.title}. Walk, open doors, fix production, cook projects, talk to robots, fight a bug, and earn your way to the roof.
         </p>
         <div className="tb-boot-row">
           <div className="tb-pass">

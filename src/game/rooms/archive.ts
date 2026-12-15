@@ -105,7 +105,7 @@ export function archive(engine: Engine): Room {
         ctx.fillRect(0, 0, w, h * 0.22);
         ctx.fillStyle = '#fff';
         ctx.font = `800 ${h * 0.06}px Inter, sans-serif`;
-        ctx.fillText('SAG ARIS GMBH', w * 0.08, h * 0.13);
+        ctx.fillText('ARIS', w * 0.08, h * 0.13);
         ctx.fillStyle = '#e9ede8';
         ctx.fillRect(w * 0.3, h * 0.3, w * 0.4, w * 0.4);
         ctx.fillStyle = '#1d292b';

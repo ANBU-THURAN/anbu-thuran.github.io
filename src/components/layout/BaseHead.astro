@@ -9,11 +9,27 @@ interface Props {
 const {
   title,
   description,
-  image = '/og-image.jpg',
+  image = '/og-image.png',
   canonicalURL = new URL(Astro.url.pathname, Astro.site),
 } = Astro.props;
 
 const siteTitle = title.includes('|') ? title : `${title} | Anbu Thuran`;
+const imageURL = new URL(image, Astro.url);
+const isDefaultImage = image === '/og-image.png';
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Anbu Thuran',
+  jobTitle: 'Software Engineer II',
+  url: Astro.site,
+  image: new URL('/icon-512.png', Astro.site),
+  sameAs: [
+    'https://github.com/ANBU-THURAN',
+    'https://www.linkedin.com/in/anbu-thuran/',
+    'https://medium.com/@techtopics',
+  ],
+};
 ---
 
 <!-- Global Metadata -->
@@ -21,7 +37,10 @@ const siteTitle = title.includes('|') ? title : `${title} | Anbu Thuran`;
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <meta name="generator" content={Astro.generator} />
 <meta name="theme-color" content="#172325" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
@@ -38,17 +57,26 @@ const siteTitle = title.includes('|') ? title : `${title} | Anbu Thuran`;
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="website" />
+<meta property="og:site_name" content="Anbu Thuran" />
+<meta property="og:locale" content="en_US" />
 <meta property="og:url" content={Astro.url} />
 <meta property="og:title" content={siteTitle} />
 <meta property="og:description" content={description} />
-<meta property="og:image" content={new URL(image, Astro.url)} />
+<meta property="og:image" content={imageURL} />
+<meta property="og:image:alt" content="Anbu Thuran, Software Engineer II" />
+{isDefaultImage && <meta property="og:image:width" content="1200" />}
+{isDefaultImage && <meta property="og:image:height" content="630" />}
 
 <!-- Twitter -->
-<meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:url" content={Astro.url} />
-<meta property="twitter:title" content={siteTitle} />
-<meta property="twitter:description" content={description} />
-<meta property="twitter:image" content={new URL(image, Astro.url)} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:url" content={Astro.url} />
+<meta name="twitter:title" content={siteTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageURL} />
+<meta name="twitter:image:alt" content="Anbu Thuran, Software Engineer II" />
+
+<!-- Structured data: who this site is about -->
+<script type="application/ld+json" set:html={JSON.stringify(person)} />
 
 <!-- Google Analytics (Production Only) -->
 {
